@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "node ./hooks/use-pnpm.js",
+        "description": "Repo pnpm enforcement"
+      },
+      {
+        "command": "node ./hooks/before-shell-execution.js",
+        "description": "Block destructive commands and prompt before high-risk operations."
+      }
+    ],
+    "beforeReadFile": [
+      {
+        "command": "node ./hooks/before-read-file.js",
+        "description": "Deny access to sensitive config files (.env, Firebase settings)."
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "node ./hooks/after-file-edit.js",
+        "description": "Auto-lint edited TypeScript/JavaScript files with ESLint."
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "node ./hooks/before-submit-prompt.js",
+        "description": "Log prompt previews for prompt hygiene reviews."
+      }
+    ],
+    "stop": [
+      {
+        "command": "node ./hooks/stop.js",
+        "description": "Summarize git status at the end of a Cursor task."
+      },
+      {
+        "command": "node ./hooks/notify-macos.js",
+        "description": "Repo macOS notify on stop"
+      },
+      {
+        "command": "node ./hooks/notify-telegram.js",
+        "description": "Repo Telegram notify on stop"
+      }
+    ],
+    "afterAgentResponse": [
+      {
+        "command": "node ./hooks/notify-macos.js",
+        "description": "Repo macOS notify"
+      },
+      {
+        "command": "node ./hooks/notify-telegram.js",
+        "description": "Repo Telegram notify"
+      }
+    ]
+  }
+}

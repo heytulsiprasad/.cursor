@@ -8,7 +8,6 @@ argv.json
 hooks/.env
 .env
 cli-config.json
-hooks.json
 ide_state.json
 mcp.json
 mcp.json.bak
